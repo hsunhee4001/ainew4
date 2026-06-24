@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>뉴스 핵심 메시지 작성기</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        body { font-family: 'Pretendard', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen p-4 md:p-8">
+
+    <div id="capture-area" class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+        <!-- Header -->
+        <div class="bg-blue-600 p-4 text-white flex items-center space-x-3">
+            <span class="text-xl font-bold">🔍</span>
+            <h1 class="text-lg font-semibold">브루(Vrew)로 표현하기 - 핵심 메시지 뉴스 만들기</h1>
+        </div>
+
+        <div class="p-6 md:p-8 space-y-8">
+            <!-- Section 1 -->
+            <section>
+                <div class="flex items-center space-x-2 mb-6">
+                    <span class="text-2xl">📋</span>
+                    <h2 class="text-xl font-bold text-gray-800">뉴스로 표현할 재료 모으기</h2>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="space-y-1">
+                        <label class="font-medium text-gray-700 flex items-center"><span class="text-green-500 mr-2">✔</span> 내가 바꾸고 싶은 문제는</label>
+                        <input type="text" id="input1" class="w-full border-b-2 border-gray-300 focus:border-blue-500 outline-none p-2 transition-colors">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-medium text-gray-700 flex items-center"><span class="text-green-500 mr-2">✔</span> 내가 전하고 싶은 말은</label>
+                        <input type="text" id="input2" class="w-full border-b-2 border-gray-300 focus:border-blue-500 outline-none p-2 transition-colors">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-medium text-gray-700 flex items-center"><span class="text-green-500 mr-2">✔</span> 내가 전하고 싶은 마음은</label>
+                        <input type="text" id="input3" class="w-full border-b-2 border-gray-300 focus:border-blue-500 outline-none p-2 transition-colors">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-medium text-gray-700 flex items-center"><span class="text-green-500 mr-2">✔</span> 내가 할 수 있는 행동은</label>
+                        <input type="text" id="input4" class="w-full border-b-2 border-gray-300 focus:border-blue-500 outline-none p-2 transition-colors">
+                    </div>
+                </div>
+            </section>
+
+            <hr class="border-gray-200">
+
+            <!-- Section 2 -->
+            <section>
+                <div class="flex items-center space-x-2 mb-6">
+                    <span class="text-2xl">📰</span>
+                    <h2 class="text-xl font-bold text-gray-800">뉴스로 전하고 싶은 핵심 메시지</h2>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="space-y-1">
+                        <label class="font-medium text-gray-700 flex items-center"><span class="text-green-500 mr-2">✔</span> 주제:</label>
+                        <input type="text" id="input5" class="w-full border-b-2 border-blue-200 focus:border-blue-500 outline-none p-2 transition-colors">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-medium text-gray-700 flex items-center"><span class="text-green-500 mr-2">✔</span> 메시지:</label>
+                        <textarea id="input6" class="w-full border-b-2 border-blue-200 focus:border-blue-500 outline-none p-2 h-24 resize-none transition-colors"></textarea>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="max-w-3xl mx-auto pt-6 space-y-3">
+        <button onclick="saveAsImage()" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-all font-bold">
+            이미지로 저장하기
+        </button>
+        <button onclick="copyToClipboard()" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-all font-bold">
+            텍스트 복사하여 패들렛에 붙여넣기
+        </button>
+    </div>
+
+    <script>
+        function saveAsImage() {
+            html2canvas(document.querySelector("#capture-area")).then(canvas => {
+                const link = document.createElement("a");
+                link.download = "뉴스_핵심_메시지.png";
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            });
+        }
+
+        function copyToClipboard() {
+            let text = "뉴스로 표현할 재료 모으기:\n";
+            text += "- 내가 바꾸고 싶은 문제는: " + document.getElementById('input1').value + "\n";
+            text += "- 내가 전하고 싶은 말은: " + document.getElementById('input2').value + "\n";
+            text += "- 내가 전하고 싶은 마음은: " + document.getElementById('input3').value + "\n";
+            text += "- 내가 할 수 있는 행동은: " + document.getElementById('input4').value + "\n";
+            text += "\n핵심 메시지:\n";
+            text += "- 주제: " + document.getElementById('input5').value + "\n";
+            text += "- 메시지: " + document.getElementById('input6').value + "\n";
+            
+            const tempArea = document.createElement("textarea");
+            tempArea.value = text;
+            tempArea.style.position = "fixed";
+            tempArea.style.left = "-9999px";
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            
+            try {
+                const successful = document.execCommand("copy");
+                if (successful) {
+                    alert("텍스트가 복사되었습니다! 패들렛에 붙여넣기 하세요.");
+                } else {
+                    alert("복사에 실패했습니다. 내용을 직접 선택해서 복사해주세요.");
+                }
+            } catch (err) {
+                alert("복사 중 오류가 발생했습니다.");
+            }
+            document.body.removeChild(tempArea);
+        }
+    </script>
+</body>
+</html>
